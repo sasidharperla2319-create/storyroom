@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B12">
+  <title>STORY ROOM — India's Creative Universe</title>
+  <meta name="description" content="Every Industry. Every Craft. One Platform. Discover creative talent, join craft communities, and build production crews across India.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/hero/hero-24frames.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div id="app">
+    <main style="min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b0b12;color:#f7f5ff;font-family:Inter,system-ui,sans-serif;text-align:center">
+      <div>
+        <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#b895ff;font-weight:700">STORY ROOM</div>
+        <h1 style="margin:12px 0 8px;font-size:28px">Opening India's Creative Universe…</h1>
+        <p style="margin:0;color:#a5a2b0;font-size:14px">Connecting to local workspace at http://127.0.0.1:8000</p>
+      </div>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="modal" aria-modal="true"></dialog>
+  <dialog id="search-modal" class="search-dialog" aria-modal="true" aria-label="Search STORY ROOM"></dialog>
+  <noscript>
+    <div style="padding:24px;background:#171720;color:#f7f5ff;font-family:sans-serif">
+      JavaScript is required to run STORY ROOM. Enable JavaScript and open http://127.0.0.1:8000.
+    </div>
+  </noscript>
+  <script>
+    window.__srBooted = false;
+    window.addEventListener('error', function (ev) {
+      if (window.__srBooted) return;
+      var root = document.getElementById('app');
+      if (!root) return;
+      var msg = ev && ev.message ? ev.message : 'Unable to load STORY ROOM scripts.';
+      var hint = location.protocol === 'file:'
+        ? 'Open http://127.0.0.1:8000 instead of opening index.html directly as a file.'
+        : 'Try hard-refreshing (Ctrl+Shift+R) and verify python server.py is running.';
+      root.innerHTML = '<main style="max-width:620px;margin:72px auto;padding:28px;background:#171720;border:1px solid rgba(255,255,255,0.12);border-radius:16px;color:#f7f5ff;font-family:Inter,system-ui,sans-serif"><div style="font-size:11px;letter-spacing:0.18em;color:#e8c77b;font-weight:700">STORY ROOM DIAGNOSTIC</div><h1 style="margin:10px 0">Could not initialize frontend</h1><p style="color:#a5a2b0;line-height:1.6">' + hint + '</p><pre style="margin-top:14px;padding:12px;background:#0b0b12;border-radius:8px;overflow:auto;font-size:12px;color:#ff7b8a"></pre></main>';
+      var pre = root.querySelector('pre');
+      if (pre) pre.textContent = msg;
+    });
+    setTimeout(function () {
+      if (window.__srBooted) return;
+      var root = document.getElementById('app');
+      if (root && root.textContent.indexOf('Opening India') !== -1) {
+        var hint = location.protocol === 'file:'
+          ? 'You opened index.html via file://. Start START_WINDOWS.bat (or python server.py) and visit http://127.0.0.1:8000.'
+          : 'The frontend module did not finish booting. Press Ctrl+Shift+R to clear cached scripts and ensure python server.py is running.';
+        var p = root.querySelector('p');
+        if (p) p.textContent = hint;
+      }
+    }, 3500);
+  </script>
+  <script type="module" src="js/app.js?v=3"></script>
+</body>
+</html>
