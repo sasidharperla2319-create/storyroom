@@ -153,6 +153,34 @@ export function homePage() {
   return `
     ${heroSection()}
 
+    <!-- Four Primary User Journeys -->
+    <section class="section" style="padding-bottom:12px">
+      <div class="container">
+        <div class="grid-4">
+          <button type="button" class="card card-hover stack" style="text-align:left;cursor:pointer" data-act="go" data-val="Story Board">
+            <span class="pill pill-accent">01 · OPPORTUNITIES</span>
+            <h3>Find Work</h3>
+            <p style="font-size:13px">Browse open projects, casting calls, and collaborations.</p>
+          </button>
+          <button type="button" class="card card-hover stack" style="text-align:left;cursor:pointer" data-act="go" data-val="Explore">
+            <span class="pill pill-accent">02 · DISCOVER</span>
+            <h3>Hire Talent</h3>
+            <p style="font-size:13px">Search craftspeople by division, city, and day rate.</p>
+          </button>
+          <button type="button" class="card card-hover stack" style="text-align:left;cursor:pointer" data-act="go" data-val="Create">
+            <span class="pill pill-gold">03 · CREATE</span>
+            <h3>Start a Project</h3>
+            <p style="font-size:13px">Launch a production and build your crew in 6 steps.</p>
+          </button>
+          <button type="button" class="card card-hover stack" style="text-align:left;cursor:pointer" data-act="space" data-val="Cinematography">
+            <span class="pill pill-accent">04 · CONNECT</span>
+            <h3>Find Your Community</h3>
+            <p style="font-size:13px">Join dedicated craft rooms and live discussions.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. Six Creative Worlds -->
     <section class="section">
       <div class="container">

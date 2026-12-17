@@ -1,4 +1,5 @@
 import { divisions, divisionMeta, people, talentDetails } from '../catalog.js?v=3';
+import { PILLARS } from './features.js?v=3';
 import {
   state, E, money, initials, own, me, actorLabel, getNotifications, WORKSPACE_PAGES
 } from './state.js?v=3';
@@ -306,17 +307,6 @@ function profilePopoverHtml() {
 }
 
 function workspaceRailHtml() {
-  const navItems = [
-    ['Dashboard', 'Overview & Passport'],
-    ['Projects', 'Projects & Crew'],
-    ['Create', 'Create Your Story'],
-    ['Community', 'Communities'],
-    ['Calendar', 'Creative Calendar'],
-    ['Resources', 'Resource Hub'],
-    ['Story Pay', 'Story Pay'],
-    ['Messages', 'Messages'],
-    ['Mentorship', 'Mentorship']
-  ];
   return `
     <aside class="workspace-rail" aria-label="Workspace navigation">
       <div class="card" style="padding:14px;background:var(--panel)">
@@ -327,20 +317,15 @@ function workspaceRailHtml() {
           <button type="button" class="btn btn-sm ${state.actor === 'producer' ? 'btn-primary' : 'btn-ghost'}" data-act="switch-actor" data-val="producer">Producer</button>
         </div>
       </div>
-      <div class="rail-group">
-        <div class="rail-label">Production Workspace</div>
-        ${navItems.map(([pg, label]) => `
-          <button type="button" class="rail-btn ${state.page === pg ? 'active' : ''}" data-act="go" data-val="${E(pg)}">
-            <span>${E(label)}</span>
-          </button>`).join('')}
-      </div>
-      <div class="rail-group">
-        <div class="rail-label">Public Discovery</div>
-        <button type="button" class="rail-btn" data-act="go" data-val="Home">Homepage</button>
-        <button type="button" class="rail-btn" data-act="go" data-val="Explore">Explore Talent</button>
-        <button type="button" class="rail-btn" data-act="go" data-val="Face Connect">Face Connect</button>
-        <button type="button" class="rail-btn" data-act="go" data-val="Story Board">Story Board</button>
-      </div>
+      ${PILLARS.map(pillar => `
+        <div class="rail-group">
+          <div class="rail-label">${E(pillar.label)}</div>
+          ${pillar.items.map(item => `
+            <button type="button" class="rail-btn ${state.page === item.page && !item.disabled ? 'active' : ''}"
+              ${item.disabled ? 'disabled title="Planned for a future phase"' : `data-act="go" data-val="${E(item.page)}"`}>
+              <span>${E(item.label)}</span>
+            </button>`).join('')}
+        </div>`).join('')}
     </aside>`;
 }
 

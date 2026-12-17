@@ -77,6 +77,11 @@ export const cities = ['Hyderabad', 'Mumbai', 'Chennai', 'Bengaluru', 'Kochi', '
 export const languages = ['Telugu', 'Hindi', 'Tamil', 'Malayalam', 'Kannada', 'Bengali', 'Marathi', 'English'];
 export const allCrafts = [...new Set(divisions.flatMap(d => d[3]))];
 
+// Normalized many-to-many craft -> divisions mapping (e.g. Choreography spans 24 Frames & Story Room Events)
+export const craftDivisions = Object.fromEntries(
+  allCrafts.map(craft => [craft, divisions.filter(d => d[3].includes(craft)).map(d => d[0])])
+);
+
 export const divisionMeta = {
   '24 Frames': {
     code: '01',

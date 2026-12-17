@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parent
 DB=Path(os.environ.get('STORYROOM_DB',ROOT/'data'/'storyroom.sqlite'))
 ACTORS={'creator':'You · Creator demo','producer':'You · Producer demo'}
-SEED={'members':[],'posts':[{'id':'sample-post','actor':'sample','author':'Demo · Studio collective','space':'Cinematography','kind':'Collaboration','text':'Exploring practical lighting for an independent short film. What are your favourite low-budget setups?','replies':[],'likes':[],'saved':[]}], 'messages':[], 'projects':[], 'connections':[], 'bookings':[], 'events':[], 'reports':[], 'profiles':{}, 'credits':[],'mentors':[]}
+SEED={'members':[],'posts':[{'id':'sample-post','actor':'sample','author':'Demo · Studio collective','space':'Cinematography','kind':'Collaboration','text':'Exploring practical lighting for an independent short film. What are your favourite low-budget setups?','replies':[],'likes':[],'saved':[]}], 'messages':[], 'projects':[], 'connections':[], 'bookings':[], 'events':[], 'reports':[], 'profiles':{}, 'credits':[],'mentors':[],'savedLocations':[],'locationRequests':[]}
 def connection():
     DB.parent.mkdir(parents=True,exist_ok=True)
     db=sqlite3.connect(DB,timeout=10); db.execute('CREATE TABLE IF NOT EXISTS workspace (id INTEGER PRIMARY KEY CHECK(id=1), state TEXT NOT NULL)'); db.execute('INSERT OR IGNORE INTO workspace VALUES(1,?)',(json.dumps(SEED),)); db.commit(); return db
@@ -68,6 +68,17 @@ def apply(s,a,d):
         date=val(d,'date',10); datetime.date.fromisoformat(date); s['events'].append({**base,'title':val(d,'title',150),'date':date,'space':d.get('space','')[:100]})
     elif kind=='profile': s['profiles'][a]={'name':val(d,'name',100),'craft':val(d,'craft',100),'bio':val(d,'bio',1000),'location':val(d,'location',100),'skills':val(d,'skills',300),'rate':number(d,'rate')}
     elif kind=='mentor': s['mentors'].append({**base,'person':val(d,'person',100),'topic':val(d,'topic',500),'status':'Demo request'})
+    elif kind=='save_location':
+        cid=val(d,'cityId',80); lbl=val(d,'label',140)
+        lst=s.setdefault('savedLocations',[])
+        if any(x['actor']==a and x['cityId']==cid for x in lst):
+            s['savedLocations']=[x for x in lst if not (x['actor']==a and x['cityId']==cid)]
+        else:
+            lst.append({**base,'cityId':cid,'label':lbl})
+    elif kind=='request_city':
+        st=val(d,'state',80); cname=val(d,'cityName',100)
+        dist=str(d.get('district','') or '').strip()[:100]; loc=str(d.get('locality','') or '').strip()[:100]
+        s.setdefault('locationRequests',[]).append({**base,'state':st,'district':dist,'cityName':cname,'locality':loc,'status':'Pending validation'})
     else: raise ValueError('Unknown action.')
     return s
 class ShowcaseServer(ThreadingHTTPServer):

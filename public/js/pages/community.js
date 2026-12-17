@@ -300,7 +300,8 @@ export function communityPage() {
       ${pageHead(
         'YOUR CRAFT · YOUR PEOPLE · YOUR UNIVERSE',
         'STORY ROOM Communities',
-        'Dedicated craft rooms across all 6 creative divisions, Indian cities, and languages.'
+        'Dedicated craft rooms across all 6 creative divisions, Indian cities, and languages.',
+        `<button type="button" class="btn btn-sm btn-primary" data-act="go" data-val="Local Connect">Local Connect (India) →</button>`
       )}
 
       <div class="community-layout">

@@ -13,6 +13,8 @@ import { createPage, projectsPage } from './pages/projects.js?v=3';
 import {
   resourcesPage, calendarPage, payPage, messagesPage, dashboardPage, mentorshipPage
 } from './pages/tools.js?v=3';
+import { localConnectPage } from './pages/local_connect.js?v=3';
+import { INDIA_STATES_UTS, getCityById } from './india_locations.js?v=3';
 
 const appEl = document.querySelector('#app');
 const searchModal = document.querySelector('#search-modal');
@@ -95,6 +97,7 @@ function render() {
     Passport: passportPage,
     'Story Board': storyBoardPage,
     Community: communityPage,
+    'Local Connect': localConnectPage,
     Create: createPage,
     Projects: projectsPage,
     Resources: resourcesPage,
@@ -557,6 +560,39 @@ document.addEventListener('click', async e => {
       state.calView = 'day';
       render();
       break;
+    case 'lc-view':
+      state.localConnect.view = val;
+      render();
+      break;
+    case 'lc-select-city':
+      state.localConnect.cityId = val;
+      state.localConnect.locality = 'All';
+      state.localConnect.citySearch = '';
+      render();
+      break;
+    case 'lc-save-city': {
+      const c = getCityById(val);
+      await mutate({ action: 'save_location', cityId: c.id, label: `${c.name}, ${c.state}` }, 'Updated saved locations.');
+      break;
+    }
+    case 'lc-open-request':
+      showModal('Request New Indian City', formCard(
+        'request_city',
+        selectField('state', 'State or Union Territory', INDIA_STATES_UTS, state.localConnect.stateFilter === 'All' ? INDIA_STATES_UTS[0] : state.localConnect.stateFilter) +
+        field('cityName', 'City or town name', 'text', state.localConnect.citySearch) +
+        `<label class="field">District (optional)<input name="district" maxlength="100" placeholder="District"></label>` +
+        `<label class="field">Locality (optional)<input name="locality" maxlength="100" placeholder="Locality"></label>`,
+        'Submit for validation'
+      ));
+      break;
+    case 'lc-toggle-avail':
+      state.localConnect.availability = state.localConnect.availability === 'Available now' ? 'All' : 'Available now';
+      render();
+      break;
+    case 'lc-toggle-exp':
+      state.localConnect.experience = state.localConnect.experience === '7+ years' ? 'All' : '7+ years';
+      render();
+      break;
     case 'retry-load':
       loadState(true);
       break;
@@ -633,6 +669,24 @@ document.addEventListener('change', e => {
   } else if (t.id === 'cal-anchor') {
     state.calDate = t.value;
     render();
+  } else if (t.id === 'lc-state') {
+    state.localConnect.stateFilter = t.value;
+    render();
+  } else if (t.id === 'lc-locality') {
+    state.localConnect.locality = t.value;
+    render();
+  } else if (t.id === 'lc-division') {
+    state.localConnect.division = t.value;
+    render();
+  } else if (t.id === 'lc-craft') {
+    state.localConnect.craft = t.value;
+    render();
+  } else if (t.id === 'lc-language') {
+    state.localConnect.language = t.value;
+    render();
+  } else if (t.id === 'lc-rate') {
+    state.localConnect.maxRate = t.value;
+    render();
   } else if (t.dataset.wizRole) {
     const role = t.dataset.wizRole;
     if (t.checked && !state.wizard.roles.includes(role)) state.wizard.roles.push(role);
@@ -672,6 +726,26 @@ document.addEventListener('input', e => {
       next?.focus();
       next?.setSelectionRange(pos, pos);
     }, 150);
+  } else if (t.id === 'lc-city-search') {
+    state.localConnect.citySearch = t.value;
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => {
+      const pos = t.selectionStart;
+      render();
+      const next = document.querySelector('#lc-city-search');
+      next?.focus();
+      next?.setSelectionRange(pos, pos);
+    }, 150);
+  } else if (t.id === 'lc-skill-search') {
+    state.localConnect.skillQuery = t.value;
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => {
+      const pos = t.selectionStart;
+      render();
+      const next = document.querySelector('#lc-skill-search');
+      next?.focus();
+      next?.setSelectionRange(pos, pos);
+    }, 180);
   }
 });
 

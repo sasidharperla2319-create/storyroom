@@ -22,4 +22,8 @@ class WorkflowTests(unittest.TestCase):
   p=self.project(); self.act('task',project=p['id'],title='Shoot'); self.act('taskdone',project=p['id'],id=p['tasks'][0]['id']); self.assertTrue(p['tasks'][0]['done']); self.act('booking',resource='Camera',date='2026-12-13'); self.assertIn('not booked',self.s['bookings'][0]['status']); self.act('event',title='Shoot',date='2026-12-13'); self.act('credit',project=p['id'],person='Demo',craft='Direction'); self.assertIn('not confirmed',self.s['credits'][0]['status'])
  def test_messages_profile(self):
   self.act('direct',recipient='producer',text='Hello'); self.act('profile',name='Demo',craft='Direction',location='Hyderabad',skills='Film',bio='Demo creator',rate=1000); self.assertEqual(self.s['messages'][0]['recipient'],'producer'); self.assertEqual(self.s['profiles']['creator']['rate'],1000)
+ def test_local_connect(self):
+  self.act('save_location',cityId='in-tg-hyderabad',label='Hyderabad, Telangana'); self.assertEqual(len(self.s['savedLocations']),1)
+  self.act('save_location',cityId='in-tg-hyderabad',label='Hyderabad, Telangana'); self.assertEqual(len(self.s['savedLocations']),0)
+  self.act('request_city',state='Andhra Pradesh',district='Nandyal',cityName='Nandyal',locality='Main Road'); self.assertEqual(self.s['locationRequests'][0]['status'],'Pending validation')
 if __name__=='__main__': unittest.main()

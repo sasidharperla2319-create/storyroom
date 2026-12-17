@@ -10,7 +10,7 @@ export const money = x => '₹' + Number(x || 0).toLocaleString('en-IN');
 export const initials = s => String(s || '?').trim().split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
 
 export const WORKSPACE_PAGES = new Set([
-  'Community', 'Projects', 'Dashboard', 'Calendar', 'Story Pay', 'Messages', 'Resources', 'Mentorship', 'Create'
+  'Community', 'Local Connect', 'Projects', 'Dashboard', 'Calendar', 'Story Pay', 'Messages', 'Resources', 'Mentorship', 'Create'
 ]);
 
 const loadPref = (key, fallback) => {
@@ -45,6 +45,20 @@ export const state = {
     experience: 'All',
     maxBudget: 'All',
     boardType: 'All'
+  },
+  localConnect: {
+    stateFilter: 'All',
+    cityId: 'in-tg-hyderabad',
+    citySearch: '',
+    locality: 'All',
+    view: 'list',
+    division: 'All',
+    craft: 'All',
+    language: 'All',
+    availability: 'All',
+    experience: 'All',
+    maxRate: 'All',
+    skillQuery: ''
   },
   wizard: {
     step: 1,
